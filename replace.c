@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------------*/
 /* replace.c                                                          */
-/* Author: ???                                                        */
+/* Author: Ian Pahuja                                                 */
 /*--------------------------------------------------------------------*/
 
 #include "str.h"
@@ -20,7 +20,40 @@
 static size_t replaceAndWrite(const char *pcLine,
                               const char *pcFrom, const char *pcTo)
 {
-   /* Insert your code here. */
+   const char *cur;
+   const char *match;
+   size_t fromLen, toLen;
+   size_t count = 0;
+
+   assert(pcLine != NULL);
+   assert(pcFrom != NULL);
+   assert(pcTo != NULL);
+
+   fromLen = Str_getLength(pcFrom);
+   /*Empty string case*/
+   if (fromLen == 0) {
+      (void)fputs(pcLine, stdout);
+      return 0;
+   }
+   toLen = Str_getLength(pcTo);
+
+   cur = pcLine;
+   while (1) {
+      match = Str_search(cur, pcFrom);
+      /*Write whater is left once there are no more instances of pcFrom*/
+      if (match == NULL) {
+         (void)fwrite(cur, 1, (size_t)(Str_getLength(cur)), stdout);
+         break;
+      }
+      /*Write everything before the match*/
+      (void)fwrite(cur, 1, (size_t)(match - cur), stdout);
+      /*Write pcTo instead of pcFrom */
+      (void)fwrite(pcTo, 1, toLen, stdout);
+      count++;
+      /*Continue looking for the next instance of pcFrom*/
+      cur = match + fromLen;
+   }
+   return count;
 }
 
 /*--------------------------------------------------------------------*/
@@ -56,7 +89,7 @@ int main(int argc, char *argv[])
    pcTo = argv[2];
 
    while (fgets(acLine, MAX_LINE_SIZE, stdin) != NULL)
-      /* Insert your code here. */
+      uReplaceCount += replaceAndWrite(acLine, pcFrom, pcTo);
 
    fprintf(stderr, "%lu replacements\n", (unsigned long)uReplaceCount);
    return 0;

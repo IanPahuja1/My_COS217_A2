@@ -1,0 +1,21 @@
+Testing Str_getLength()
+   Boundary Tests
+   Statement Tests
+   Stress Tests
+Testing Str_copy()
+   Boundary Tests
+   Statement Tests
+   Stress Tests
+Testing Str_concat()
+   Boundary Tests
+   Statement Tests
+   Stress Tests
+Testing Str_compare()
+   Boundary Tests
+   Statement Tests
+   Stress Tests
+Testing Str_search()
+   Boundary Tests
+   Statement Tests
+   Stress Tests
+End of ./teststrp.
